@@ -23,21 +23,41 @@ Entity ID of the Identity Provider that was previously selected and will be show
 
 It's scope is the current domain, it's lifetime is 3 months.
 
-## Session data
+# Session data
 ## Operational
 
 ### SAMLRequest
+We store all received SAML2 Requests for the duration of the session to:
+* Enable use of Discovery screen without replaying AuthnRequest.
+* Look up original Service Provider after the user returns from the Identity Provider with a SAML2 Response.
+
 ### SAMLResponse
+We cache all received SAML2 Responses for the duration of the session and reuse these when a user from a Service Provider does a new AuthnRequest. EngineBlock recognises 2 ways to reuse a response:
+1. A user does a new AuthnRequest from the same Service Provider and that Service Provider is still allowed to access the same Identity Provider. In this case the same Response (from the IdP) is used to create a new Response (saving the round trip to the IdP).
+2. A user does a new AUthnRequest from a **different** SP. In this case EngineBlock will request the list of available IdPs and if the user has a cached response from one of these then the user will not be shown a Discovery screen but will be redirected to the IdP.
+
 ### Consent
+We store the response between asking for and having given the response.
+
 ### Processing
+Corto has a mechanism called "Processing" which is used for steps that require user input, storing the login flow state, asking for user input and upon getting the user input retrieving the login flow state and continuing to the next step or to sending the response to the SP.
+
 ### Profile Group OAuth data
+Profile allows users to add a Group Provider via OAuth. 
+The 'return_url' (where to return to) and the OAuth Request Token are persisted in session storage.
+
 ### CollabPersonId
+The 'collabPersonId' or federation identifier (urn:collab:person...) is determined during processing of the incoming Response, but required during the entire flow, as such it is persisted in the session storage.
+
 ### Transient NameID
+Within a given session EB will should never give out a different Transient NameID for the same combination of SP and IdP.
 
 ## Auditing
+We store various data for auditing:
+
 * Last error feedback data
-* Logging
-* Current ServiceProvider / Identity Provider
+* Logging (used when an error occurs)
+* Current ServiceProvider / Identity Provider (for logging, even before response validation)
 * Response from Idp for Idp Debugging
 
 # Session timeout
