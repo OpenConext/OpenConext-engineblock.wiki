@@ -1,5 +1,7 @@
 This page describes all session state kept for users.
 
+*Note that while this has been determined using EngineBlock 4.0.0, it will likely also hold true for earlier and later versions.*
+
 # Cookies
 ## PHPSESSID
 Session identifier. This is the temporary token handed to a user and kept in a HTTP cookie (sent with every request) that grants the user access to his/her session.
