@@ -1,27 +1,26 @@
-h1. Cookies
-h2. PHPSESSID
+# Cookies
+## PHPSESSID
 Configure globally
 
-h2. lang
-h2. selectedidp
+## lang
+## selectedidp
 
-h1. Session data
-h2. Operational
+## Session data
+## Operational
 
-h3. SAMLRequest
-h3. SAMLResponse
-h3. Consent
-h3. Processing
-h3. Profile Group OAuth data
-h3. CollabPersonId
-h3. Transient NameID
+### SAMLRequest
+### SAMLResponse
+### Consent
+### Processing
+### Profile Group OAuth data
+### CollabPersonId
+### Transient NameID
 
-h2. Auditing
+## Auditing
 * Last error feedback data
 * Logging
 * Current ServiceProvider / Identity Provider
 * Response from Idp for Idp Debugging
 
-h1. Session timeout
+# Session timeout
 For this we defer to 
-
