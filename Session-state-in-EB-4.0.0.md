@@ -66,3 +66,6 @@ We store various data for auditing:
 EngineBlock uses the native PHP Session controls that means the settings described at ["Session Configuration" on php.net](http://www.php.net/manual/en/session.configuration.php) are relevant.
 
 By default this will mean that a session will live **24 minutes past it's last accessed date**.
+
+# See also
+[Configuring a PHP INI directive](https://github.com/OpenConext/OpenConext-engineblock/wiki/Configuring-a-PHP-INI-directive)
