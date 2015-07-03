@@ -33,7 +33,7 @@ OpenConext-engine has the following features:
 
 ## More information
 
-- Attribute Manipulations
+- [Attribute Manupulations](https://github.com/OpenConext/OpenConext-engineblock/wiki/Attribute-Manipulations)
 - Attribute Release Policy (ARP)
 - Corto
 - Deprovisioning
