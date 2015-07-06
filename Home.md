@@ -38,7 +38,7 @@ OpenConext-engine has the following features:
 - [[Deprovisioning|Deprovisioning]]
 - [[IdP initiated login|IdP initiated login]]
 - [[Mapping attributes to 'user friendly' names|Mapping attributes to 'user friendly' names]]
-- My own WAYF
+- [[My own WAYF|My own WAYF]]
 - Profile information
 - Provisioning new users and their attributes
 - Public Endpoints
