@@ -1,7 +1,7 @@
 ## Introduction
 Attribute Manipulations allows you to manipulate - per Service Provider - the attributes and their values that are sent to that SP. The following picture explains the typical setup and usage:
 
-![](https://wiki.surfnet.nl/download/attachments/27557967/attr-man.png?version=1&modificationDate=1385715306161&api=v2)
+![](https://raw.githubusercontent.com/OpenConext/OpenConext/master/documentation-images/attribute-manipulations.png)
 
 In the above example a user wants to log in to Google Apps and therefore clicks on Google Apps login; Google Apps makes a SAML2 Authentication Request and sends the user off with it to OpenConext Engine. Engine then does whatever it needs to do to get this user to his/her Identity Provider or IdP - probably showing a WAYF of some sorts - and finally sends the user off with a new SAML2 Authentication Request to in this example SURFguest.
 
