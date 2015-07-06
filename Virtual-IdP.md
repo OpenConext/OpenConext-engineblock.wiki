@@ -32,5 +32,6 @@ If an SP wishes to host it's own SP it can request the IDPs metadata document wi
 `https://engine.surfconext.nl/authentication/proxy/idps-metadata/vo:cern-researchers`
 
 ##Configuration
-To configure a vIdP, please consult the vIdP management documentation on the Manage section.
+To configure a vIdP, please consult the [[vIdP management documentation|https://github.com/OpenConext/OpenConext-manage/wiki/Virtual-IdP-management]] on the Manage section.
+
 Although no addition configuration is needed in ServiceRegistry in regard to the vIdP itself, please note that the SP still needs access to the IdPs that are part of the vIdP. This is configures in the ACL section of ServiceRegistry.
