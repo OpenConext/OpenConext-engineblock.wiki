@@ -39,8 +39,8 @@ OpenConext-engine has the following features:
 - [[IdP initiated login|IdP initiated login]]
 - [[Mapping attributes to 'user friendly' names|Mapping attributes to 'user friendly' names]]
 - [[My own WAYF|My own WAYF]]
-- Profile information
-- Provisioning new users and their attributes
-- Public Endpoints
-- SAML2 Support
-- virtual IdP
+- [[Profile information|Profile information]]
+- [[Provisioning new users and their attributes|Provisioning new users and their attributes]]
+- [[Public Endpoints|Public Endpoints]]
+- [[SAML2 Support|SAML2 Support]]
+- [[Virtual IdP|Virtual IdP]]
