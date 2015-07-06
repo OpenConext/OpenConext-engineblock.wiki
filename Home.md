@@ -33,10 +33,9 @@ OpenConext-engine has the following features:
 
 ## More information
 
-- [Attribute Manipulations](https://github.com/OpenConext/OpenConext-engineblock/wiki/Attribute-Manipulations)
+- [[Attribute Manipulations|Attribute Manipulations]]
 - Attribute Release Policy (ARP)
-- Corto
-- Deprovisioning
+- [[Deprovisioning|Deprovisioning]]
 - IdP initiated login
 - Mapping attributes to 'user friendly' names
 - My own WAYF
