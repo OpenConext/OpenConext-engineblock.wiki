@@ -37,7 +37,7 @@ OpenConext-engine has the following features:
 - Attribute Release Policy (ARP)
 - [[Deprovisioning|Deprovisioning]]
 - [[IdP initiated login|IdP initiated login]]
-- Mapping attributes to 'user friendly' names
+- [[Mapping attributes to 'user friendly' names|Mapping attributes to 'user friendly' names]]
 - My own WAYF
 - Profile information
 - Provisioning new users and their attributes
