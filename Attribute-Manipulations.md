@@ -27,6 +27,7 @@ Engine can manipulate attributes in both IdP-OpenConext and OpenConext-SP flows.
 
 ## IdP-OpenConext
 The Attribute Manipulation is performed by Engine just after a successful authentication and before the ACL and validation of the IDP's response. So in the following order:
+
 1. Removal of the OID attributes (rename to named attributes)
 1. **AttributeManipulations**
 1. ValidateRequiredAttributes
