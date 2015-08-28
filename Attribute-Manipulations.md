@@ -61,3 +61,7 @@ The order is important and gives the following restrictions and possibilities:
 >(At the end of the manipulation it is possible to remove attributes when the needed attributes may not be provided to the SP)
 - When manipulating the NameID ($subjectId) set NameIDFormat to Unspecified (in the Metadata-tab).
 - It is not possible to manipulate the attributes with the OID variant (the OID variants are added after the manipulation).
+
+## Creating an Attribute Manipulation
+
+Attribute Manipulations can be configured with Service Registry. See the Service Registry wiki: [Create an Attribute Manipulation](https://github.com/OpenConext/OpenConext-serviceregistry/wiki/Create%20an%20Attribute%20Manipulation)
