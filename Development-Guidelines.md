@@ -1,7 +1,3 @@
-**DRAFT VERSION**
-
----
-
 # Welcome!
 
 Awesome! You want to help with developing OpenConext-engineblock! On this page you will find all information required
@@ -91,8 +87,8 @@ tests and run the tests against PHP versions that will be supported in the futur
 
 As a task runner, [Apache Ant][ant] is used. There are several targets that can be used:
 
-|| Target || Explanation ||
-| --- | -- |
+| Target | Explanation |
+| --- | --- |
 | build | Target used by the CI, runs all tasks, assumes a Test environment |
 | pre-commit | Target run by the pre-commit hook, runs all tests suites and code quality checks |
 | pre-push | Target run by the pre-push hook, runs all tests suites, code quality checks and functional tests; requires a development environment |
@@ -114,6 +110,35 @@ sha1 sum to the tag using the [github releases][gitrel] page.
 In case of an upgrade path or BC breaks, please document these in the UPGRADING.md file to help other adopt the new 
 version.
 
+## Theme Development
+
+The layout and styling of EngineBlock is taken care of in a so-called theme. This allows for having a default theme, but at the same time allows the development of multiple different themes. All themes are created in the
+`theme` folder, each in a separate folder.
+
+For development of a theme the following tools are required:
+
+- [Node.JS][nodejs]
+- [Bower][bower] (requires Node.JS)
+- [Compass][compass]
+
+After installing the above tools, the following commandline may give you all the needed dependencies and run grunt to update the installed files after changing a theme:
+
+```
+(cd theme && npm install && sudo npm install -g bower && bower install && grunt)
+```
+
+When applying a theme for the first time you can enter the theme directory and run `npm install` and
+`bower install` to load the required theme modules.
+
+Themes can be deployed using a Grunt task, from the `theme` directory run `grunt theme:mythemename`,
+this will initiate the appropriate tasks for cleaning the previous theme and deploying the new theme
+on your installation.
+
+Do note that in order to see changes made to a theme, you have to deploy the theme using the aforementioned
+grunt task. This ensures that the theme is available. when running in a non-development environment, you
+will also have to run `composer prepare-env` to ensure that the cached templates are updated with the latest
+changes.
+
 [githfl]: http://scottchacon.com/2011/08/31/github-flow.html
 [githfl2]: https://guides.github.com/introduction/flow/
 [deploy]: https://github.com/OpenConext/OpenConext-deploy
@@ -132,3 +157,6 @@ version.
 [334]: https://github.com/OpenConext/OpenConext-engineblock/pull/334
 [phpmd]: https://phpmd.org/
 [gitrel]: https://github.com/OpenConext/OpenConext-engineblock/releases
+[nodejs]: https://nodejs.org/en/
+[bower]: http://bower.io/
+[compass]: http://compass-style.org/
