@@ -127,13 +127,12 @@ The layout and styling of EngineBlock is taken care of in a so-called theme. Thi
 For development of a theme the following tools are required:
 
 - [Node.JS][nodejs]
-- [Bower][bower] (requires Node.JS)
 - [Compass][compass]
 
 After installing the above tools, the following commandline may give you all the needed dependencies and run grunt to update the installed files after changing a theme:
 
 ```
-(cd theme && npm install && sudo npm install -g bower && bower install && grunt)
+(cd theme && npm install && grunt)
 ```
 
 When applying a theme for the first time you can enter the theme directory and run `npm install` and
@@ -167,5 +166,4 @@ changes.
 [phpmd]: https://phpmd.org/
 [gitrel]: https://github.com/OpenConext/OpenConext-engineblock/releases
 [nodejs]: https://nodejs.org/en/
-[bower]: http://bower.io/
 [compass]: http://compass-style.org/
