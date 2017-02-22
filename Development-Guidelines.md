@@ -135,8 +135,7 @@ After installing the above tools, the following commandline may give you all the
 (cd theme && npm install && grunt)
 ```
 
-When applying a theme for the first time you can enter the theme directory and run `npm install` and
-`bower install` to load the required theme modules.
+When applying a theme for the first time you can enter the theme directory and run `npm install` to load the required theme modules.
 
 Themes can be deployed using a Grunt task, from the `theme` directory run `grunt theme:mythemename`,
 this will initiate the appropriate tasks for cleaning the previous theme and deploying the new theme
