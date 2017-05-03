@@ -9,8 +9,6 @@ As with deployments, the recommended way of getting an environment is using [Ope
 Please read the [`README.md`][readme] and [`DEVELOPMENT.MD`][devel] on how to get started with your
 development environment.
 
-_Note: at the moment of writing you are required to use the [engineblock5-centos7 branch][eb5-c7]_
-
 ## Branching Model
 
 OpenConext-engineblock has adopted the [Github flow][githfl] as the branching model.
