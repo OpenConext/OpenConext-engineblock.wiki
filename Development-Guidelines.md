@@ -144,6 +144,24 @@ grunt task. This ensures that the theme is available. when running in a non-deve
 will also have to run `composer prepare-env` to ensure that the cached templates are updated with the latest
 changes.
 
+As of version 5.7, we use Twig templates instead of Zend_Layout (.phtml) templates. When implementing a custom theme please update your `app/config/config.yml` file. Updating the `paths` of the `twig` section, to use the correct theme.
+
+For example change the default values:
+```yaml
+twig:
+    paths:
+        "%kernel.root_dir%/../theme/material/templates/modules": theme
+        "%kernel.root_dir%/../theme/material/templates/layouts": themeLayouts
+```
+
+To:
+```yaml
+twig:
+    paths:
+        "%kernel.root_dir%/../theme/MyTheme/templates/modules": theme
+        "%kernel.root_dir%/../theme/MyTheme/templates/layouts": themeLayouts
+```
+
 [githfl]: http://scottchacon.com/2011/08/31/github-flow.html
 [githfl2]: https://guides.github.com/introduction/flow/
 [deploy]: https://github.com/OpenConext/OpenConext-deploy
