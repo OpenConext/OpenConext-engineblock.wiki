@@ -1,65 +1,71 @@
-#Introduction
-Deprovisioning removes users from the OpenConext platform after a configurable period of time.
+# Deprovisioning
 
-The deprovisioning will happen in a number of steps:
-1. Two warning emails are sent to a user upon being inactive for a configurable period of time (if enabled)
-1. Two warning emails are sent to the team members of all the uses' groups where this user is the ONLY admin (if enabled)
-1. The actual deprovisioning of the user upon being inactive for a configurable period of time
-Be
-ing inactive means that the user has not logged in.
+As of version 5.8 Engineblock ships with a deprovision API. This API can be used to remove sensitive user data from the application. This page will describe API and explain how to configure it.
 
-When the deprovisioning takes place, the user will be removed from:
+## Configuration
 
-- Engine LDAP
-- Engine user consent
-- User OAuth consent given in Shindig
-- Any groups (in Grouper) (s)he is a member of (also if he is the ONLY admin!!)
+The deprovision API is configured in the `application.ini` file. The feature can be toggled on and off using the `engineApi.features.deprovision` feature toggle. 
 
-#Configuration in Engine
-In order to configure deprovisioning a number of properties must be set. These properties are explained below.
+To enable the API, set the toggle to the value `1`. `engineApi.features.deprovision = 1`
 
-These are the settings for the cron job
+To disable the feature, leave the feature commented: `;engineApi.features.deprovision = 1`
 
-## Properties Section Deprovisioning
+The next step is to provide credentials for accessing the API. Basic auth is used to secure the deprovision endpoint. Credentials are configured using the following ini parameters:
+
 ```
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-;;;;;;;;;;;;;;; CRONJOB SETTINGS ;;;;;;;;;;;;;;;
-;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
- 
-; The time after which a user is deprovisioned
-cron.deprovision.idleTime = "6 months"
- 
-; Warning time settings
-cron.deprovision.firstWarningTime = "4 weeks" ; Period before the idleTime
-cron.deprovision.secondWarningTime = "2 weeks" ; Period before the idleTime
- 
-cron.deprovision.sendGroupMemberWarning = true ; do we send mails to teammembers who are about to loose their only admin
-cron.deprovision.sendDeprovisionWarning = true ; do we send mails as warnings
+engineApi.users.deprovision.username = "some user"
+engineApi.users.deprovision.password = "some password"
+```
+:warning: In early EB 5.8 releases the `deprovision.username` and `password` might still be mandatory settings. Failing to set them might result in 500 errors.
+
+## Usage
+
+The endpoint is exposed on the API subdomain (`engine-api.example.org`). And was designed to be compatible with the [OpenConext User Lifecycle][1] command line tool. 
+
+One endpoint is exposed on the API. Which is called `deprovision`. Deprovision allows GET and DELETE requests. Providing the possibility to read user data before deprovisioning. The following table describes all possible ways to use the deprovision API
+
+| **Verb**   | **Argument**               | **Option**  | **Usage**                                                          | **Explanation**                                                                                       |
+|--------|------------------------|---------|----------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| GET    | `urn:collab:person:id` | -       | GET deprovision/urn:collab:person:example.com:admin            | Retrieves user information                                                                        |
+| DELETE | `urn:collab:person:id` | -       | DELETE deprovision/urn:collab:person:example.com:admin         |  Removes the user from Engineblock. And returns the user data that would have been removed.       |
+| DELETE | `urn:collab:person:id` | dry-run | DELETE deprovision/urn:collab:person:example.com:admin/dry-run | Does not actually remove the user, but returns the user information that would have been removed. |
+
+Data is returned in JSON format. An example response might look like this:
+
+```json
+[
+   {
+      "name": "user",
+      "value": {
+         "collab_person_id": "urn:collab:person:example.com:admin",
+         "uuid": "b26c5243-6118-4943-af93-d49d2d0d315c"
+      }
+   },
+   {
+      "name": "saml_persistent_id",
+      "value": []
+   },
+   {
+      "name": "consent",
+      "value": [
+         {
+            "user_id": "urn:collab:person:example.com:admin",
+            "service_provider_entity_id": "https://manage.vm.openconext.org/shibboleth",
+            "consent_given_on": "2018-06-13T00:10:15+02:00",
+            "consent_type": "explicit",
+            "attribute_hash": "7d65d35ebd3f137694d67230002f83b9ef630120"
+         },
+         {
+            "user_id": "urn:collab:person:example.com:admin",
+            "service_provider_entity_id": "https://teams.vm.openconext.org/shibboleth",
+            "consent_given_on": "2018-06-13T00:09:18+02:00",
+            "consent_type": "explicit",
+            "attribute_hash": "7d65d35ebd3f137694d67230002f83b9ef630120"
+         }
+      ]
+   }
+]
 ```
 
-## Description of properties
 
-| Property | Description | Possible Values |
-| -------------------------- | ---------------------------------------------------- | ---------------------------------------------------- |
-| cron.deprovision.idleTime | The time after which a user is deprovisioned.  The moment when the user (and/or his group members) gets his first warning email. | Enter the time in written language, e.g. ?'2 days', '3 weeks' or '1 year' |
-| cron.deprovision.firstWarningTime | The moment when the user (and/or his group members) gets his first warning email. The value specified is subtracted from the cron.deprovision.idleTime. | Enter the time in written language, e.g. ?'2 days', '3 weeks' or '1 year'. ** NB. ** The value cannot be larger then or equal to the cron.deprovision.idleTime.  |
-| cron.deprovision.secondWarningTime | The moment when the user (and/or his group members) gets his second warning email. The value specified is subtracted from the idleTime. | Enter the time in written language, e.g. ?'2 days', '3 weeks' or '1 year'. ** NB.** The value cannot be larger then or equal to the cron.deprovision.firstWarningTime. |
-| cron.deprovision.sendGroupMemberWarning | Send the warning emails to the team members for which the inactive user is their ONLY admin. | true / false |
-| cron.deprovision.sendDeprovisionWarning | Send the warning emails to the inactive user who is going to be deprovisioned. | true / false |
-
-## Cronjob Configuration
-To actually run the deprovisioning, a cron job needs to be setup. Configure the cron job using curl. The endpoint is: https://engine-internal.(dev/test/acc/prod).OpenConext.nl/cron/deprovision.
-
-Let the cron job run every day once.
-
-## Configuring the warning emails
-The warning email texts can be configured from the management environment.
-
-The text between the brackets is replaced with variables provided through Engine.
-
-| variable | meaning |
-| ----- | ----- |
-| user | The users' name |
-| deprovision_time | The date when the user deprovisioning will happen |
-| groups | The users' groups |
-| onlyAdminGroups | The groups where this user is the only admin |
+[1]:https://github.com/OpenConext/OpenConext-user-lifecycle
