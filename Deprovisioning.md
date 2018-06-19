@@ -1,6 +1,6 @@
 # Deprovisioning
 
-As of version 5.8 Engineblock ships with a deprovision API. This API can be used to remove sensitive user data from the application. This page will describe API and explain how to configure it.
+As of version 5.8 Engineblock ships with a deprovision API. This API can be used to remove personally identifiable information from the application. This page describes the API and explain how to configure it.
 
 ## Configuration
 
@@ -12,7 +12,7 @@ To disable the feature, leave the feature commented: `;engineApi.features.deprov
 
 The next step is to provide credentials for accessing the API. Basic auth is used to secure the deprovision endpoint. Credentials are configured using the following ini parameters:
 
-```
+```ini
 engineApi.users.deprovision.username = "some user"
 engineApi.users.deprovision.password = "some password"
 ```
@@ -20,15 +20,15 @@ engineApi.users.deprovision.password = "some password"
 
 ## Usage
 
-The endpoint is exposed on the API subdomain (`engine-api.example.org`). And was designed to be compatible with the [OpenConext User Lifecycle][1] command line tool. 
+The endpoint is exposed on the API subdomain (`engine-api.example.org`). It was designed to be compatible with the [OpenConext User Lifecycle][1] command line tool. 
 
-One endpoint is exposed on the API. Which is called `deprovision`. Deprovision allows GET and DELETE requests. Providing the possibility to read user data before deprovisioning. The following table describes all possible ways to use the deprovision API
+One endpoint is exposed on the API, which is called `deprovision`. Deprovision allows GET and DELETE requests, providing the possibility to read user data before deprovisioning. The following table describes all possible ways to use the deprovision API
 
 | **Verb**   | **Argument**               | **Option**  | **Usage**                                                          | **Explanation**                                                                                       |
 |--------|------------------------|---------|----------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
-| GET    | `urn:collab:person:id` | -       | GET deprovision/urn:collab:person:example.com:admin            | Retrieves user information                                                                        |
-| DELETE | `urn:collab:person:id` | -       | DELETE deprovision/urn:collab:person:example.com:admin         |  Removes the user from Engineblock. And returns the user data that would have been removed.       |
-| DELETE | `urn:collab:person:id` | dry-run | DELETE deprovision/urn:collab:person:example.com:admin/dry-run | Does not actually remove the user, but returns the user information that would have been removed. |
+| GET    | `urn:collab:person:id` | -       | GET /deprovision/urn:collab:person:example.com:admin            | Retrieves user information                                                                        |
+| DELETE | `urn:collab:person:id` | -       | DELETE /deprovision/urn:collab:person:example.com:admin         |  Removes the user from Engineblock. And returns the user data that has been removed.       |
+| DELETE | `urn:collab:person:id` | dry-run | DELETE /deprovision/urn:collab:person:example.com:admin/dry-run | Does not actually remove the user, but returns the user information that would have been removed. |
 
 Data is returned in JSON format. An example response might look like this:
 
