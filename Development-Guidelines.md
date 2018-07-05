@@ -116,6 +116,8 @@ the sha1 sum for integrity verification of the tarball. If a new tag has been ma
 sha1 sum to the tag using the [github releases][gitrel] page.
 In case of an upgrade path or BC breaks, please document these in the UPGRADING.md file to help other adopt the new version. 
 
+#### Release notes
+
 As of version 5.9 we'll start keeping the CHANGELOG.md in the repository. While working on a new release in `master`, please keep track of important changes in the changelog under a 'development' release. The changelog entries can go into detail about any and all changes that are introduced in that release. Where we will post a summary of these changes to the release notes in GitHub.
 
 ## Theme Development
