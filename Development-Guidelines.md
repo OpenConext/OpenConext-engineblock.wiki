@@ -138,6 +138,8 @@ After installing the above tools, the following command line may give you all th
 
 When applying a theme for the first time you can enter the theme directory and run `npm install` to load the required theme modules.
 
+At this point, sadly, theme support as described below does not work correctly yet. In order to build your custom theme, you must first update the `Gruntfile.js`. In this file you must replace all occurences of `material` with your own theme name. You can then follow the instructions described below.
+
 Themes can be deployed using a Grunt task, from the `theme` directory run `grunt theme:mythemename`,
 this will initiate the appropriate tasks for cleaning the previous theme and deploying the new theme
 on your installation.
