@@ -1,6 +1,6 @@
 The OpenConext Engine supports the following:
 
-##Bindings
+## Bindings
 While we prefer HTTP-Redirect for AuthnRequests and HTTP-POST for Response messages, the Engine doesn't differentiate between types of messages. All bindings can be used with all message types.
 
 Supported:
@@ -13,7 +13,7 @@ Unsupported:
 - ~~HTTP-Artiface~~
 - ~~URI~~
 
-##Messages
+## Messages
 Supported:
 - [[AuthnRequest|SAML2 AuthnRequest Processing]]
 - [[Response|SAML2 Response Processing]]
@@ -31,10 +31,10 @@ Unsupported:
 - ~~NameIDMappingRequest~~
 - ~~NameIDMappingResponse~~
  
-##Compliance
+## Compliance
 Engine is [[SAML2Int|http://saml2int.org/]] compliant.
 
-##Other
+## Other
 Supported SAML2 features:
 - Discovery (or "Where Are You From") screen to allow a user to select his / her Identity Provider
 - Signature validation on SAML Request and Response
