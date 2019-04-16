@@ -138,7 +138,7 @@ After installing the above tools, the following command line may give you all th
 
 When applying a theme you should use the `EB_THEME` environment variable to specify the required theme. You should run `EB_THEME=test npm run build` to build the required theme modules.
 
-A theme should be created in the `theme/material/javascripts/theme/[themename]` and `theme/material/stylesheets/theme/[themename]` folders. Then you could use the build tasks as defined in `theme/package.json` where you should set the `EB_THEME` environmnet variable to override the theme.
+A theme should be created in the `theme/material/javascripts/theme/[themename]` and `theme/material/stylesheets/theme/[themename]` folders. Then you could use the build tasks as defined in `theme/package.json` where you should set the `EB_THEME=[themename]` environmnet variable to override the theme.
 
 As of version 5.7, we use Twig templates instead of Zend_Layout (.phtml) templates. When implementing a custom theme please update your `app/config/config.yml` file. Updating the `paths` of the `twig` section, to use the correct theme.
 
