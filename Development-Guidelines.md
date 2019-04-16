@@ -114,7 +114,9 @@ tarball of that release, and a file containing the sha1 sum of the tarball in th
 that you are required to give a branch- or tag name of the release to be built. The tarball will be used for deployments,
 the sha1 sum for integrity verification of the tarball. If a new tag has been made, please upload the tarball and the
 sha1 sum to the tag using the [github releases][gitrel] page.
-In case of an upgrade path or BC breaks, please document these in the UPGRADING.md file to help other adopt the new version. 
+In case of an upgrade path or BC breaks, please document these in the UPGRADING.md file to help other adopt the new version.
+
+In order to release a theme you could use `EB_THEME=theme ./makeRelease.sh` where EB_THEME is the theme name used.
 
 #### Release notes
 
@@ -122,32 +124,21 @@ As of version 5.9 we'll start keeping the CHANGELOG.md in the repository. While 
 
 ## Theme Development
 
-The layout and styling of EngineBlock are taken care of in a so-called theme. This allows for having a default theme, but at the same time allows the development of multiple different themes. All themes are created in the
-`theme` folder, each in a separate folder.
+The layout and styling of EngineBlock are taken care of in a so-called theme. This allows for having a default theme, but at the same time allows the development of multiple different themes.
 
 For development of a theme the following tools are required:
 
 - [Node.JS][nodejs]
-- [Compass][compass]
 
-After installing the above tools, the following command line may give you all the needed dependencies and run grunt to update the installed files after changing a theme:
+After installing the above tools, the following command line may give you all the needed dependencies:
 
 ```
-(cd theme && npm install && grunt)
+(cd theme && npm install && npm run build)
 ```
 
-When applying a theme for the first time you can enter the theme directory and run `npm install` to load the required theme modules.
+When applying a theme you should use the `EB_THEME` environment variable to specify the required theme. You should run `EB_THEME=test npm run build` to build the required theme modules.
 
-At this point, sadly, theme support as described below does not work correctly yet. In order to build your custom theme, you must first update the `Gruntfile.js`. In this file you must replace all occurences of `material` with your own theme name. You can then follow the instructions described below.
-
-Themes can be deployed using a Grunt task, from the `theme` directory run `grunt theme:mythemename`,
-this will initiate the appropriate tasks for cleaning the previous theme and deploying the new theme
-on your installation.
-
-Do note that in order to see changes made to a theme, you have to deploy the theme using the aforementioned
-grunt task. This ensures that the theme is available. when running in a non-development environment, you
-will also have to run `composer prepare-env` to ensure that the cached templates are updated with the latest
-changes.
+A theme should be created in the `theme/material/javascripts/theme/[themename]` and `theme/material/stylesheets/theme/[themename]` folders. Then you could use the build tasks as defined in `theme/package.json` where you should set the `EB_THEME` environmnet variable to override the theme.
 
 As of version 5.7, we use Twig templates instead of Zend_Layout (.phtml) templates. When implementing a custom theme please update your `app/config/config.yml` file. Updating the `paths` of the `twig` section, to use the correct theme.
 
