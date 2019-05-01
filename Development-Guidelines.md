@@ -136,9 +136,9 @@ After installing the above tools, the following command line may give you all th
 (cd theme && npm install && npm run build)
 ```
 
-When applying a theme you should use the `EB_THEME` environment variable to specify the required theme. You should run `EB_THEME=test npm run build` to build the required theme modules.
+When applying a theme you should use the `EB_THEME` environment variable to specify the required theme. You should run `EB_THEME=test npm run build` to build the required theme modules. By default the `openconext` theme is used.
 
-A theme should be created in the `theme/material/javascripts/theme/[themename]` and `theme/material/stylesheets/theme/[themename]` folders. Then you could use the build tasks as defined in `theme/package.json` where you should set the `EB_THEME=[themename]` environmnet variable to override the theme.
+If you wish to override the default styles or javascripts, a theme should be created in the `theme/material/javascripts/theme/[themename]` and `theme/material/stylesheets/theme/[themename]` folders. Then you can use the build tasks as defined in `theme/package.json` where you should set the `EB_THEME=[themename]` environment variable to override the theme. Alternatively you can run the build tasks with the EB_THEME env-var in your commands.
 
 As of version 5.7, we use Twig templates instead of Zend_Layout (.phtml) templates. When implementing a custom theme please update your `app/config/config.yml` file. Updating the `paths` of the `twig` section, to use the correct theme.
 
