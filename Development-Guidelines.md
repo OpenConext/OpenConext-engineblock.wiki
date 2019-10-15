@@ -157,6 +157,15 @@ twig:
         "%kernel.root_dir%/../theme/MyTheme/templates/modules": theme
         "%kernel.root_dir%/../theme/MyTheme/templates/layouts": themeLayouts
 ```
+## Cache
+
+All tried and tested cache functions can be used in EngineBlock. The most common task is to clear/warmup the cache.
+
+`/opt/openconext/OpenConext-engineblock $ ./app/console cache:clear --env=dev`
+
+When running EngineBlock in development mode using the Vagrant setup we provide clearing and warming the cache can be very slow. The shared filesystem does not like to perform many IO tasks and will throttle disk performance. 
+
+That's why we chose to save the `dev` cache to the `/tmp` folder of the virtual machine. This increases cache performance significantly. The downside is that you can no longer access the cache files from outside your guest machine.
 
 [githfl]: http://scottchacon.com/2011/08/31/github-flow.html
 [githfl2]: https://guides.github.com/introduction/flow/
