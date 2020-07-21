@@ -1,1 +1,0 @@
-The notes for an Attribute Manipulation are included in the MetaData and displayed in the Dashboard application. Note that these notes are as such visible to the members of our institutions. Please explain in non-technical terminology what is being achieved in the manipulation.
