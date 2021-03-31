@@ -1,4 +1,4 @@
-##Running your own WAYF
+## Running your own WAYF
 
 As OpenConext is a SAML2 Proxy, by default IdPs connected to the platform are not exposed to Service Providers (SPs). Instead, SPs connect to the (single) Proxy IdP, which will automatically serve a WAYF if appropriate.  The WAYF will contain only these IdPs that have been given access to the SP.
 
