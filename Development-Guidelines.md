@@ -126,37 +126,26 @@ As of version 5.9 we'll start keeping the CHANGELOG.md in the repository. While 
 
 The layout and styling of EngineBlock are taken care of in a so-called theme. This allows for having a default theme, but at the same time allows the development of multiple different themes.
 
-For development of a theme the following tools are required:
+Engineblock ships with a base theme which serves as the fallback theme for anything which is not overriden by the current theme. On the base theme currently two themes are built: _skeune_ (default and included with built assets in the tarball) and _material_. It is possible to create your own theme based on the base theme.
 
-- [Node.JS][nodejs]
+Each custom theme will be fully self-contained and import the css/js it wants from the base theme. The base theme is set up so as to allow easy overwriting of variables (through the use of the !default option for sass). Only templates from the base theme which need to be overriden should be in here. Anything that can stay the same, simply stays the same. The way that works is [decribed here](https://symfony.com/doc/current/templates.html#templates-namespaces).
 
-After installing the above tools, the following command line may give you all the needed dependencies:
+You can set the desired theme name in parameters.yml: This will load the correct Twig templates as they are a part of the Symfony config.
 
-```
-(cd theme && npm install && npm run build)
-```
-
-When applying a theme you should use the `EB_THEME` environment variable to specify the required theme. You should run `EB_THEME=test npm run build` to build the required theme modules. By default the `openconext` theme is used.
-
-If you wish to override the default styles or javascripts, a theme should be created in the `theme/material/javascripts/theme/[themename]` and `theme/material/stylesheets/theme/[themename]` folders. Then you can use the build tasks as defined in `theme/package.json` where you should set the `EB_THEME=[themename]` environment variable to override the theme. Alternatively you can run the build tasks with the EB_THEME env-var in your commands.
-
-As of version 5.7, we use Twig templates instead of Zend_Layout (.phtml) templates. When implementing a custom theme please update your `app/config/config.yml` file. Updating the `paths` of the `twig` section, to use the correct theme.
-
-For example change the default values:
 ```yaml
-twig:
-    paths:
-        "%kernel.root_dir%/../theme/material/templates/modules": theme
-        "%kernel.root_dir%/../theme/material/templates/layouts": themeLayouts
+parameters:
+    # Other parameters have been left out for brevity
+    theme.name: skeune
 ```
 
-To:
-```yaml
-twig:
-    paths:
-        "%kernel.root_dir%/../theme/MyTheme/templates/modules": theme
-        "%kernel.root_dir%/../theme/MyTheme/templates/layouts": themeLayouts
-```
+Next build the front-end assets for the selected theme.
+
+    (cd theme && npm ci && npm run build)
+
+Finally, when not in an environment with the debug flag enabled, you need to clear the cache. This will ensure the translations and templates are swapped out for the ones found in the new theme.
+
+    $ php72 ./app/console cache:clear --env=prod
+
 ## Cache
 
 All tried and tested cache functions can be used in EngineBlock. The most common task is to clear/warmup the cache.
