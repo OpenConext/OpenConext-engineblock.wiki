@@ -22,7 +22,7 @@ Response message processing describes how EngineBlock processes a Response it re
  - urn:oasis:names:tc:SAML:2.0:consent:prior If a user has given consent for his data for that SP before
  - urn:oasis:names:tc:SAML:2.0:consent:inapplicable When coin:no_consent_required is set for the SP in the Service Registry
 
-##Issuer
+## Issuer
 ```xml
 <saml:Issuer NameQualifier="NameQualifier0" SPNameQualifier="SPNameQualifier0" Format="http://www.oxygenxml.com/"
      SPProvidedID="SPProvidedID0">Issuer0</saml:Issuer>
@@ -50,7 +50,7 @@ See [[XML Digital Signature Support]].
 ```
 No extensions are supported, extensions will **not** be relayed to the IdP but ignored.
 
-##Status
+## Status
 ```xml
 <samlp:Status>
     <samlp:StatusCode Value="urn:oasis:names:tc:SAML:2.0:status:Success">
@@ -100,7 +100,7 @@ Note that we **do not** use the Assertion Issuer, but assume the Response Issuer
 ```
 See [[XML Digital Signature Support]].
 
-##Subject
+## Subject
 ```xml
 <saml:Subject>
     <saml:BaseID/>
@@ -134,7 +134,7 @@ On NameID that EB delivers to Service Providers, the use of attributes is as fol
  - urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified
  - urn:oasis:names:tc:SAML:2.0:nameid-format:unspecified (*Deprecated*)
 
-##SubjectConfirmation
+## SubjectConfirmation
 ```xml
 <saml:SubjectConfirmation Method="urn:oasis:names:tc:SAML:2.0:cm:bearer">
     <saml:BaseID />
@@ -158,7 +158,7 @@ Use of the SubjectConfirmationData attributes is as follows:
 - ~~InResponseTo~~
 - ~~Address~~
 
-##Conditions
+## Conditions
 ```xml
 <saml:Conditions NotBefore="2006-05-04T18:13:51.0Z" NotOnOrAfter="2006-05-04T18:13:51.0Z">
     <saml:OneTimeUse/>
@@ -181,7 +181,7 @@ We do not honour ~~OneTimeUse~~, ~~ProxyRestriction~~ or ~~AudiennceRestriction~
 ```
 We do **not** support (and will **not** relay) Advice.
 
-##Statements
+## Statements
 ```xml
 <saml:Statement>
     ...
@@ -192,7 +192,7 @@ We do **not** support (and will **not** relay) Advice.
 ```
 EB does **not** support ~~Statement~~ or ~~AuthzDecisionStatement~~ Statements.
 
-##AuthnStatement
+## AuthnStatement
 ```xml
 <saml:AuthnStatement AuthnInstant="2006-05-04T18:13:51.0Z" SessionIndex="SessionIndex0" SessionNotOnOrAfter="2006-05-04T18:13:51.0Z">
     <saml:SubjectLocality Address="Address2" DNSName="DNSName0"/>
@@ -207,7 +207,7 @@ EB does **not** support ~~Statement~~ or ~~AuthzDecisionStatement~~ Statements.
 ```
 **Note** that all we do with the AuthnStatement is verify the SessionNotOnOrAfter if present.
 
-##AttributeStatement
+## AttributeStatement
 ```xml
 saml:AttributeStatement>
     <saml:EncryptedAttribute>
@@ -229,7 +229,7 @@ On Attribute elements the usage of attributes is as follows:
 
 AttributeValue elements MAY contain XML, but it is recommended they do NOT contain binary data.
 
-##Full example
+## Full example
 An example of a Response with all features:
 **Response.xml**
 ```xml
