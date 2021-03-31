@@ -1,6 +1,6 @@
 AuthnRequest message processing describes how EngineBlock processes a AuthnRequest it receives from a Service Provider.
 
-##AuthnRequest
+## AuthnRequest
 ```xml
 <samlp:AuthnRequest
  ForceAuthn="false"
@@ -66,7 +66,7 @@ See [[XML Digital Signature Support]].
 ```
 Subject requests are **unsupported** and **will not** be relayed to the IdP but ignored.
 
-##NameIDPolicy
+## NameIDPolicy
 ```xml
 <samlp:NameIDPolicy Format="urn:oasis:names:tc:SAML:2.0:nameid-format:persistent" SPNameQualifier="SPNameQualifier1" AllowCreate="false"/>
 ```
@@ -86,13 +86,13 @@ Subject requests are **unsupported** and **will not** be relayed to the IdP but 
 ```
 Conditions on the resulting Response are **unsupported** and **not relayed** to the IdP, but ignored.
 
-## ~~RequestedAuthnContext~~
+## RequestedAuthnContext
 ```xml
 <samlp:RequestedAuthnContext Comparison="exact">
     ...
 </samlp:RequestedAuthnContext>
 ```
-Requests for a specific Authentication Context are **not relayed** to the IdP but ignored.
+Requests for a specific Authentication Context are **not relayed** to the IdP but ignored, unless in Manage the value "transparant_authn_context" is set for the IdP/SP combination in question.
 
 ## Scoping
 ```xml
