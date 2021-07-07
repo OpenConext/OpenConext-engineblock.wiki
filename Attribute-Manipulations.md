@@ -40,10 +40,6 @@ The order is important and gives the following restrictions and possibilities:
 This allows for instance the possibility to add static attributes like schacHomeOrganization. It is also possible to adjust/remove attributes, like removal of extra email-addresses or Diacritics.
 > Although it is possible to manipulate the nameID, it is highly recommended NOT to manipulate it here (if needed perform this manipulation on the OpenConext-SP side)
 
-<!-- -->
-
->Attribute Manipulations for IdPs are only possible when created via ServiceRegistry (JANUS)
-
 ## OpenConext-SP
 
 The Attribute Manipulation is performed just after applying the Attribute Release Policy (ARP) and before creating a new NameID (if needed) and/or add OID variants of the attributes. So in the following order:
@@ -57,7 +53,7 @@ The Attribute Manipulation is performed just after applying the Attribute Releas
 The order is important and gives the following restrictions and possibilities:
 - License information is available.
 - The CO attributes are available.
-- The ARP must be set to allow the attributes needed for the manipulation both incoming and outgoing. When sending custom attribute names in a manipulation, the ARP must therefore be disabled.
+- The ARP must be set to allow the attributes needed for the manipulation.
 >(At the end of the manipulation it is possible to remove attributes when the needed attributes may not be provided to the SP)
 - When manipulating the NameID ($subjectId) set NameIDFormat to Unspecified (in the Metadata-tab).
 - It is not possible to manipulate the attributes with the OID variant (the OID variants are added after the manipulation).
