@@ -106,12 +106,11 @@ It is possible to change the released SAML Subject (NameID) of the user. You can
 
 Example that reads attributes and sets the NameID to a combination of attributes, when present:
 ```php
-	if (!empty($attributes['urn:mace:dir:attribute-def:uid'][0]) and 
-		!empty($attributes['urn:mace:terena.org:attribute-def:schacHomeOrganization'][0])) {
-			$subjectId = $attributes['urn:mace:dir:attribute-def:uid'][0] .
-						 "_" .
-					 	 $attributes['urn:mace:terena.org:attribute-def:schacHomeOrganization'][0];
-	}
+if (!empty($attributes['urn:mace:dir:attribute-def:uid'][0]) and 
+    !empty($attributes['urn:mace:terena.org:attribute-def:schacHomeOrganization'][0])) {
+        $subjectId = $attributes['urn:mace:dir:attribute-def:uid'][0] . "_" .
+            $attributes['urn:mace:terena.org:attribute-def:schacHomeOrganization'][0];
+}
 ```
 
 If you want to do more than set a new value and keep the format at 'unspecified', you can also override the entire NameId:
