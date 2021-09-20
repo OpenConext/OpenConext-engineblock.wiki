@@ -62,23 +62,8 @@ The order is important and gives the following restrictions and possibilities:
 
 Attribute Manipulations can be configured within Manage. Under an IdP or SP, see the _manipulation_ tab.
 
+### Changing the released attributes
 You can read incoming attributes from  the `$attributes` array and change the contents of this array to influence the outgoing attributes.
-
-You can read $subjectId to get the incoming nameId and set $subjectId to determine the outgoing NameID. If you want to be able to set the outgoing NameId, the NameIdFormat of the SP _must_ be set to unspecified.
-
-Example that reads attributes and sets the NameID to a combination of attributes, when present:
-```php
-if (isset($attributes) and ($attributes !== FALSE)) {
-    
-	if (!empty($attributes['urn:mace:dir:attribute-def:uid'][0]) and 
-		!empty($attributes['urn:mace:terena.org:attribute-def:schacHomeOrganization'][0])) {
-			$subjectId = $attributes['urn:mace:dir:attribute-def:uid'][0] .
-						 "_" .
-					 	 $attributes['urn:mace:terena.org:attribute-def:schacHomeOrganization'][0];
-	}
-
-}
-```
 
 
 An example that changes the names of some attributes:
@@ -115,7 +100,34 @@ foreach ($attributes as $k => $v) {
 }
 ```
 
+### Influencing the NameID
 
+It is possible to change the released SAML Subject (NameID) of the user. You can read `$subjectId` to get the incoming nameId and set `$subjectId` to determine the outgoing NameID. If you want to be able to set the outgoing NameId in this way, the NameIdFormat of the SP _must_ be set to unspecified.
+
+Example that reads attributes and sets the NameID to a combination of attributes, when present:
+```php
+	if (!empty($attributes['urn:mace:dir:attribute-def:uid'][0]) and 
+		!empty($attributes['urn:mace:terena.org:attribute-def:schacHomeOrganization'][0])) {
+			$subjectId = $attributes['urn:mace:dir:attribute-def:uid'][0] .
+						 "_" .
+					 	 $attributes['urn:mace:terena.org:attribute-def:schacHomeOrganization'][0];
+	}
+```
+
+If you want to do more than set a new value and keep the format at 'unspecified', you can also override the entire NameId:
+
+```php
+if (!empty($attributes['urn:mace:dir:attribute-def:mail'][0])) {
+    $response['__']['CustomNameId'] = [
+        'Format' => 'urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress',
+        'Value' => $attributes['urn:mace:dir:attribute-def:mail'][0],
+    ];
+}
+```
+
+### Custom error message
+
+You can generate a custom EB error screen from within the attribute manipulation.
 An example that throws a custom error text to the user:
 
 ```php
