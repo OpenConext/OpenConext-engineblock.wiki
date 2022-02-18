@@ -45,3 +45,4 @@ OpenConext-engine has the following features:
 - [[SAML2 Support|SAML2 Support]]
 - [[Virtual IdP|Virtual IdP]]
 - [[Stepup in Engineblock]]
+- There is also [documentation inside the repository](https://github.com/OpenConext/OpenConext-engineblock/tree/master/docs)
