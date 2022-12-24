@@ -150,11 +150,11 @@ An example that throws a custom error text to the user:
     }
 ```
 
-## Using request and response information
+### Using request and response information
 
 The entire original SAML AuthnRequest and the already built SAML Response are available. You can read information from `$requestObj` and `$responseObj` (read-only objects) for input into your manipulation. Also the `$entityId` of the current entity is available.
 
-## Manipulating the response
+### Manipulating the response
 
 For advanced, but possibly more fragile use cases that are not covered by changing the NameId or released attributes, it's also possible to manipulate elements of the entire prepared SAML Response. The variable `$response` contains the response as a nested array structure. If you need to change e.g. the AuthnContextClassRef:
 
