@@ -1,5 +1,9 @@
 AuthnRequest message processing describes how EngineBlock processes a AuthnRequest it receives from a Service Provider.
 
+For reference:
+
+~~crossed out~~ text indicates that the attribute is present in the SAML2 specification, but Engineblock does not utilize these attributes.
+
 ## AuthnRequest
 ```xml
 <samlp:AuthnRequest
