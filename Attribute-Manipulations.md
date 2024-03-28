@@ -150,9 +150,9 @@ An example that throws a custom error text to the user:
     }
 ```
 
-### Using request and response information
+### Using request and response information and entity metadata fields
 
-The entire original SAML AuthnRequest and the already built SAML Response are available. You can read information from `$requestObj` and `$responseObj` (read-only objects) for input into your manipulation. Also the `$entityId` of the current entity is available.
+The entire original SAML AuthnRequest and the already built SAML Response are available. You can read information from `$requestObj` and `$responseObj` (read-only objects) for input into your manipulation. Also the `$entityId` of the current entity is available. The read-only arrays `$idpMetadata` and `$spMetadata` contain the metadata fields that EB knows about from the current involved entities.
 
 ### Manipulating the response
 
