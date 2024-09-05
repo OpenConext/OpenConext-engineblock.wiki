@@ -29,3 +29,11 @@ If at least one attribute has an attribute source other than 'idp' a callout is 
 EB can generate the following attributes:
 * eduPersonTargetedId. Always a copy of the SAML NameID element as it will be released to this SP. Only released when eduPersonTargetedId is in the ARP (with source 'idp' for legacy reasons) or the ARP is unset.
 * isMemberOf. Set to a static URN if the identity provider has the coin:guest_qualifier set to "None".
+
+# Renaming attributes
+
+You can set the `release_as` to a string for a given attribute. The values of that attribute will then be released to the SP under the specified name, instead of the original, official name.
+
+# Using an attribute for the NameID
+
+You can set the `use_as_nameid` flag on exactly one attribute in the ARP. The first value of this attribute will then be used as the value in the SAML Subject NameID, regardless of the NameIDFormat that is specified in the SP metadata. The NameIDFormat that will be used is the 'unspecified' format.
