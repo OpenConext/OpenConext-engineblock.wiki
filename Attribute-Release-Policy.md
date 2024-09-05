@@ -36,4 +36,4 @@ You can set the `release_as` to a string for a given attribute. The values of th
 
 # Using an attribute for the NameID
 
-You can set the `use_as_nameid` flag on exactly one attribute in the ARP. The first value of this attribute will then be used as the value in the SAML Subject NameID, regardless of the NameIDFormat that is specified in the SP metadata. The NameIDFormat that will be used is the 'unspecified' format.
+You can set the `use_as_nameid` flag on exactly one attribute in the ARP. The first value of this attribute will then be used as the value in the SAML Subject NameID, regardless of the NameIDFormat that is specified in the SP metadata. The NameIDFormat that will be used is the 'unspecified' format. If the attribute is not present from the IdP, then the normal NameID behaviour is used as configured for that SP.
