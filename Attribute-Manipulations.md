@@ -140,12 +140,12 @@ An example that throws a custom error text to the user:
     if (!$allowed) {
             $amFout = new EngineBlock_Attributes_Manipulator_CustomException("AM_ERROR Authorization Incorrect _ Affilliation Incorrect", EngineBlock_Attributes_Manipulator_CustomException::CODE_NOTICE);
             $amFout->setFeedbackTitle(["nl" => "Autorisatie Incorrect", "en" => "Authorization Incorrect"]);
-            $amFout->setFeedbackDescription(array(
+            $amFout->setFeedbackDescription([
                 "en" => 'This user does not have access to services of OpenConext. ' .
                     'Contact the Example University Netherlands if you think you should have access. ',
                 "nl" => 'Deze gebruikersnaam heeft geen toegang tot de diensten van OpenConext. ' .
                     'Bent u van mening dat u wel toegang zou moeten hebben, geef dit dan door aan de Voorbeeld Universiteit Nederland. ',
-                    );
+                    ]);
             throw $amFout;
     }
 ```
