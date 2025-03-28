@@ -32,7 +32,7 @@ Unsupported:
 - ~~NameIDMappingResponse~~
  
 ## Compliance
-Engine is [[SAML2Int|http://saml2int.org/]] compliant.
+Engine is [[SAML2Int|https://kantarainitiative.github.io/SAMLprofiles/saml2int.html]] compliant.
 
 ## Other
 Supported SAML2 features:
